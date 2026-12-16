@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171615">
+<meta name="description" content="A little birthday surprise for Desy.">
+<title>For Desy — A Birthday Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#171615;--panel:#201e1c;--text:#f4eee8;--muted:#aaa099;
+  --gold:#c9a98e;--gold2:#e0c5ad;--line:rgba(226,204,185,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100svh;background:var(--bg);color:var(--text);
+  font-family:"DM Sans",sans-serif;display:grid;place-items:center;overflow:hidden;
+}
+body:before{
+  content:"";position:fixed;inset:14px;border:1px solid var(--line);
+  pointer-events:none;z-index:5;
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E");
+}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.glow{position:absolute;width:44vw;height:44vw;min-width:280px;min-height:280px;border-radius:50%;filter:blur(100px);opacity:.13}
+.glow.one{background:#a77c5d;top:-20%;left:-15%}
+.glow.two{background:#745d73;right:-20%;bottom:-25%}
+main{position:relative;z-index:2;width:min(100% - 44px,720px)}
+.topbar{position:absolute;top:28px;left:0;right:0;display:flex;justify-content:space-between;align-items:center}
+.brand,.step{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.brand span{color:var(--gold)}
+.sound{
+  color:var(--muted);background:transparent;border:1px solid var(--line);
+  width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:14px;
+}
+.sound:hover{border-color:var(--gold);color:var(--gold2)}
+.screen{
+  display:none;min-height:min(760px,100svh);padding:90px 20px 60px;
+  align-items:center;justify-content:center;flex-direction:column;text-align:center;
+  animation:enter .85s cubic-bezier(.2,.75,.2,1) both;
+}
+.screen.active{display:flex}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font-size:9px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:25px}
+h1,h2,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400}
+h1{font-size:clamp(53px,11vw,94px);line-height:.98;letter-spacing:-.055em;margin:0}
+h1 em,h2 em{color:var(--gold2);font-weight:400}
+.envelope-button{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:20px;
+  padding:22px 30px 18px;background:transparent;border:0;cursor:pointer;color:var(--gold2);
+  transition:transform .35s ease;
+}
+.envelope-button:hover{transform:translateY(-7px)}
+.envelope{width:min(190px,48vw);filter:drop-shadow(0 12px 24px rgba(0,0,0,.28));position:relative;z-index:1}
+.envelope-caption{font:600 9px "DM Sans",sans-serif;letter-spacing:.28em;color:var(--gold2)}
+.envelope-glow{position:absolute;width:180px;height:100px;top:20px;border-radius:50%;background:#c9a98e;filter:blur(65px);opacity:.13}
+.envelope-button:focus-visible{outline:1px solid var(--gold2);outline-offset:8px}
+h2{font-size:clamp(39px,8vw,66px);line-height:1.06;letter-spacing:-.04em;margin:0}
+.lead{max-width:390px;color:var(--muted);font-size:13px;line-height:2;margin:26px auto 34px}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:15px;
+  background:var(--gold2);color:#211b17;border:1px solid var(--gold2);
+  padding:15px 25px;min-width:180px;font:600 10px "DM Sans",sans-serif;
+  letter-spacing:.19em;text-transform:uppercase;cursor:pointer;transition:.25s;
+}
+.cta:hover{background:transparent;color:var(--gold2);transform:translateY(-2px)}
+.cta .arrow{font-size:15px;transition:transform .25s}
+.cta:hover .arrow{transform:translateX(4px)}
+.footnote{margin-top:55px;color:#77716c;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.rule{height:1px;width:42px;background:var(--gold);opacity:.8;margin:0 auto 28px}
+.pin-instruction{font-size:12px;color:var(--muted);margin:17px 0 26px}
+.pin-dots{display:flex;gap:15px;margin-bottom:25px}
+.pin-dot{width:12px;height:12px;border:1px solid #9b8879;border-radius:50%;transition:.2s}
+.pin-dot.filled{background:var(--gold2);border-color:var(--gold2);box-shadow:0 0 14px #c9a98e55}
+.keypad{display:grid;grid-template-columns:repeat(3,58px);gap:10px;justify-content:center}
+.key{
+  height:48px;border:1px solid var(--line);background:rgba(255,255,255,.025);
+  color:var(--text);font:16px "Playfair Display",serif;cursor:pointer;transition:.2s;
+}
+.key:hover{border-color:var(--gold);color:var(--gold2);background:#c9a98e0d}
+.key.utility{font:9px "DM Sans",sans-serif;letter-spacing:.08em;color:var(--muted)}
+.error{height:18px;margin-top:15px;color:#d69b8e;font-size:10px;letter-spacing:.04em}
+.birthday{max-width:560px}
+.birthday h2{margin-bottom:25px}
+.name{color:var(--gold2);font-style:italic}
+.message{font:clamp(18px,3.8vw,23px)/1.85 "Playfair Display",Georgia,serif;color:#d4c9c0;max-width:490px;margin:0 auto}
+.smile{font-family:sans-serif;color:var(--gold2);font-size:19px}
+.signature{margin-top:31px;color:var(--muted);font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+.surprise{
+  margin-top:37px;background:transparent;border:0;border-bottom:1px solid var(--line);
+  padding:9px 2px;color:var(--gold);font:10px "DM Sans",sans-serif;
+  letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+}
+.extra-note{max-height:0;overflow:hidden;opacity:0;transition:max-height .7s ease,opacity .7s ease;margin-top:0}
+.extra-note.open{max-height:170px;opacity:1;margin-top:20px}
+.extra-note p{font:italic 17px/1.7 "Playfair Display",serif;color:#c8b7aa;margin:0}
+.progress{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.progress i{width:20px;height:2px;background:#514b46}
+.progress i.on{background:var(--gold)}
+.petal{position:fixed;top:-20px;color:#b9977d;opacity:0;pointer-events:none;z-index:1;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-5vh) rotate(0);opacity:0}10%{opacity:.55}90%{opacity:.35}100%{transform:translateY(110vh) rotate(300deg);opacity:0}}
+@media(max-width:520px){
+ body:before{inset:9px}main{width:calc(100% - 38px)}
+ .screen{min-height:100svh;padding:85px 8px 60px}
+ .topbar{top:22px}.keypad{grid-template-columns:repeat(3,54px)}
+ .key{height:46px}.lead{font-size:12px}.footnote{margin-top:43px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="glow one"></div><div class="glow two"></div></div>
+<main>
+  <header class="topbar">
+    <div class="brand">A NOTE <span>·</span> FOR DESY</div>
+    <button class="sound" id="soundButton" aria-label="Aktifkan atau matikan suara" title="Suara">♪</button>
+  </header>
+
+  <section class="screen active" id="welcome">
+    <div class="kicker">A little something for you</div>
+    <button class="envelope-button" id="startButton" aria-label="Buka amplop">
+      <span class="envelope-glow"></span>
+      <svg class="envelope" viewBox="0 0 180 132" role="img" aria-label="Amplop elegan">
+        <rect x="8" y="17" width="164" height="105" rx="3" fill="#2b2724" stroke="#c9a98e" stroke-width="1.2"/>
+        <path d="M10 20 L90 82 L170 20" fill="none" stroke="#e0c5ad" stroke-width="1.5"/>
+        <path d="M10 119 L66 69 M170 119 L114 69" fill="none" stroke="#8d7666" stroke-width="1.2"/>
+        <path d="M90 75 C82 65 68 72 75 83 L90 97 L105 83 C112 72 98 65 90 75Z" fill="#c9a98e"/>
+      </svg>
+      <span class="envelope-caption">BUKA PESAN</span>
+    </button>
+    <div class="footnote">Made with a little warmth</div>
+  </section>
+
+  <section class="screen" id="lock">
+    <div class="kicker">A private little moment</div>
+    <div class="rule"></div>
+    <h2>One little<br><em>key.</em></h2>
+    <p class="pin-instruction">Masukkan PIN untuk membuka pesanmu</p>
+    <div class="pin-dots" aria-label="PIN empat digit">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="keypad" id="keypad">
+      <button class="key" data-key="1">1</button><button class="key" data-key="2">2</button><button class="key" data-key="3">3</button>
+      <button class="key" data-key="4">4</button><button class="key" data-key="5">5</button><button class="key" data-key="6">6</button>
+      <button class="key" data-key="7">7</button><button class="key" data-key="8">8</button><button class="key" data-key="9">9</button>
+      <button class="key utility" data-key="clear">HAPUS</button><button class="key" data-key="0">0</button><button class="key utility" data-key="back">⌫</button>
+    </div>
+    <div class="error" id="error" aria-live="polite"></div>
+    <div class="footnote">Only you know the little key</div>
+  </section>
+
+  <section class="screen birthday" id="birthday">
+    <div class="kicker">Today is all about you</div>
+    <div class="rule"></div>
+    <h2>Selamat Ulang Tahun<br><span class="name">Desy.</span></h2>
+    <p class="message">
+      Semoga semesta tidak pernah membiarkan kamu bersedih.<br>
+      Semoga semesta selalu melindungi senyum dan bahagiamu.<br>
+      Semoga semua harapan dan cita-citamu terwujud.
+      <span class="smile">☺</span>
+    </p>
+    <button class="surprise" id="surpriseButton">Ada satu hal lagi untukmu +</button>
+    <div class="extra-note" id="extraNote">
+      <p>Teruslah menjadi alasan bagi dunia untuk terasa lebih indah. Kamu pantas mendapatkan banyak hal baik.</p>
+    </div>
+    <div class="signature">Create by Epna</div>
+  </section>
+  <div class="progress" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+</main>
+<audio id="bgMusic" src="musik.mp3" loop preload="auto"></audio>
+<script>
+(() => {
+  const screens=[...document.querySelectorAll('.screen')];
+  const bars=[...document.querySelectorAll('.progress i')];
+  const dots=[...document.querySelectorAll('.pin-dot')];
+  let pin='', soundOn=false, audioContext=null;
+  function show(id){
+    screens.forEach(s=>s.classList.toggle('active',s.id===id));
+    const index=['welcome','lock','birthday'].indexOf(id);
+    bars.forEach((b,i)=>b.classList.toggle('on',i<=index));
+    if(id==='birthday') petals();
+  }
+  function tone(freq=660,duration=.12){
+    if(!soundOn)return;
+    try{
+      audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+      const osc=audioContext.createOscillator(), gain=audioContext.createGain();
+      osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.045,audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+      osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration);
+    }catch(e){}
+  }
+  const bgMusic=document.getElementById('bgMusic');
+  bgMusic.volume=0.65;
+  function setSound(on){
+    soundOn=on;
+    document.getElementById('soundButton').textContent=soundOn?'♫':'♪';
+    if(soundOn){bgMusic.play().catch(()=>{});}
+    else{bgMusic.pause();}
+  }
+  document.getElementById('soundButton').addEventListener('click',()=>{
+    setSound(!soundOn);
+    if(soundOn)tone(660,.2);
+  });
+  document.getElementById('startButton').addEventListener('click',()=>{
+    if(!soundOn)setSound(true);
+    tone(520);show('lock');
+  });
+  function updateDots(){dots.forEach((d,i)=>d.classList.toggle('filled',i<pin.length))}
+  function press(key){
+    if(key==='clear')pin='';
+    else if(key==='back')pin=pin.slice(0,-1);
+    else if(pin.length<4)pin+=key;
+    updateDots();document.getElementById('error').textContent='';
+    tone(420+pin.length*55,.07);
+    if(pin.length===4){
+      if(pin==='0612'){tone(880,.24);setTimeout(()=>show('birthday'),220)}
+      else{
+        document.getElementById('error').textContent='PIN belum tepat. Coba lagi, ya.';
+        setTimeout(()=>{pin='';updateDots()},650);
+      }
+    }
+  }
+  document.getElementById('keypad').addEventListener('click',e=>{
+    const button=e.target.closest('button[data-key]');if(button)press(button.dataset.key);
+  });
+  document.addEventListener('keydown',e=>{
+    if(!document.getElementById('lock').classList.contains('active'))return;
+    if(/^\d$/.test(e.key))press(e.key);
+    else if(e.key==='Backspace')press('back');
+    else if(e.key==='Escape')press('clear');
+  });
+  document.getElementById('surpriseButton').addEventListener('click',()=>{
+    const note=document.getElementById('extraNote');
+    note.classList.toggle('open');
+    document.getElementById('surpriseButton').textContent=note.classList.contains('open')?'Tutup pesan tambahan −':'Ada satu hal lagi untukmu +';
+    tone(740,.16);
+  });
+  function petals(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const symbols=['✧','·','✦'];
+    for(let i=0;i<19;i++){
+      const el=document.createElement('span');el.className='petal';
+      el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      el.style.left=Math.random()*100+'vw';
+      el.style.animationDuration=(7+Math.random()*7)+'s';
+      el.style.animationDelay=(Math.random()*3)+'s';
+      el.style.fontSize=(9+Math.random()*9)+'px';
+      document.body.appendChild(el);setTimeout(()=>el.remove(),17000);
+    }
+  }
+})();
+</script>
+</body>
+</html>
